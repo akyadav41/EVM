@@ -1,0 +1,64 @@
+<nav>
+  <ng-container *ngIf="role === 'ADMIN'">
+    <a routerLink="/admin-dashboard">Admin Dashboard</a>
+    <div class="dropdown">
+      <button class="dropbtn">Election</button>
+      <div class="dropdown-content">
+        <a routerLink="add-election">Add Election</a>
+        <a routerLink="view-election">View Election</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="dropbtn">Party</button>
+      <div class="dropdown-content">
+        <a routerLink="add-party">Add Party</a>
+        <a routerLink="view-party">View Party</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="dropbtn">Candidate</button>
+      <div class="dropdown-content">
+        <a routerLink="add-candidate">Add Candidate</a>
+        <a routerLink="view-candidate">View Candidate</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="dropbtn">Voter</button>
+      <div class="dropdown-content">
+        <a routerLink="view-voter-request">View Voter Request</a>
+        <a routerLink="approve-voter-request">Approve Voter Request</a>
+        <a routerLink="reject-voter-request">Reject Voter Request</a>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="role === 'ELECTORAL_OFFICER'">
+    <a routerLink="/electoral-officer-dashboard">Electoral Officer Dashboard</a>
+    <div class="dropdown">
+      <button class="dropbtn">Voter</button>
+      <div class="dropdown-content">
+        <a routerLink="view-voter-requests">View Voter Requests</a>
+        <!-- <a routerLink="approve-reject-voter-requests">Approve/Reject Voter Requests</a>
+        <a routerLink="reject-voter-request">Reject Voter Request</a> -->
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="role === 'VOTER' || role === 'USER'">
+    <a routerLink="/voter-dashboard">Voter Dashboard</a>
+    <div class="dropdown">
+      <button class="dropbtn">Voter Features</button>
+      <div class="dropdown-content">
+        <a routerLink="add-voter-request">Add Voter Request</a>
+        <a routerLink="view-voter-id">View My Voter ID</a>
+        <a routerLink="view-schedule">View Schedule</a>
+        <a routerLink="view-candidate">View Candidate</a>
+        <a routerLink="cast-vote">Cast Vote</a>
+        <a routerLink="view-result">View Result</a>
+      </div>
+    </div>
+  </ng-container>
+  <span class="greeting">Welcome, {{ username }}</span>
+  <span class="greeting">User ID: {{ userid }}</span>
+  <button class="logout-btn" (click)="logout()">Logout</button>
+</nav>

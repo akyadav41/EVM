@@ -1,0 +1,34 @@
+<div *ngIf="voterRequests.length > 0; else errorBlock">
+  <h2>Your Voter Request Details</h2>
+  <table class="voter-details-table">
+    <thead>
+      <tr>
+        <th>Request ID</th>
+        <th>User ID</th>
+        <th>Aadhaar Number</th>
+        <th>State</th>
+        <th>District</th>
+        <th>Constituency</th>
+        <th>Status</th>
+        <th>Voter ID</th>
+        <th>Request Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let req of voterRequests">
+        <td>{{ req.requestId }}</td>
+        <td>{{ req.userId }}</td>
+        <td>{{ req.aadhaarNumber }}</td>
+        <td>{{ req.state }}</td>
+        <td>{{ req.district }}</td>
+        <td>{{ req.constituency }}</td>
+        <td>{{ req.status }}</td>
+        <td>{{ req.voterId }}</td>
+        <td>{{ req.requestDate }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<ng-template #errorBlock>
+  <div class="error">{{ error }}</div>
+</ng-template>

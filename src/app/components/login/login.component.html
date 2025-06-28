@@ -1,0 +1,18 @@
+<form class="login-form" #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
+  <h2>Sign In</h2>
+  <div class="textbox">
+    <label>Email address</label>
+    <input type="email" name="email" ngModel placeholder="Email Address" required />
+    <div class="error" *ngIf="loginForm.submitted && loginForm.controls['email']?.errors?.['required']">Valid email is required.</div>
+    <div class="error" *ngIf="loginForm.submitted && loginForm.controls['email']?.errors?.['email']">Please enter a valid email.</div>
+  </div>
+  <div class="textbox">
+    <label>Password</label>
+    <input type="password" name="password" ngModel placeholder="Enter your password" required minlength="6" />
+    <div class="error" *ngIf="loginForm.submitted && loginForm.controls['password']?.invalid">Password (min 6 chars) is required.</div>
+  </div>
+  <button type="submit" class="btn-login">Sign in</button>
+  <div class="register-link">
+    <p>Not a member? <a routerLink="/register">Register</a></p>
+  </div>
+</form>

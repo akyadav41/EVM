@@ -1,0 +1,77 @@
+:host {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f5f6fa;
+}
+
+.login-container {
+    background: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 350px;
+    
+}
+
+.login-title {
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #222;
+    text-align: center;
+}
+
+input[type="text"],
+input[type="password" ] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid #dcdde1;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid #dcdde1;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #4078c0;
+    outline: none;
+}
+
+button[type="submit"] {
+    width: 110%;
+    padding: 0.75rem 1rem;
+    background: #4078c0;
+    color: #fff;
+    border: none;
+    border-radius: 6px;  
+}
+
+button[type="submit"]:hover {
+    background: #305a91;
+}
+
+/* Background color for the entire login page */
+:host {
+    background-color: #e3eafc;
+    /* background-image: url('/assets/login-background.jpg'); */
+    background-size: cover;
+    background-position: center;
+}
+.error {
+  color: #d32f2f;
+  font-size: 13px;
+  margin-top: 2px;
+}

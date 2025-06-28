@@ -1,0 +1,67 @@
+<form class="register-form" #registerForm="ngForm" (ngSubmit)="onRegister(registerForm)">
+  <h2>Register</h2>
+  <div class="textbox">
+    <label>Name</label>
+    <input type="text" name="name" ngModel required minlength="2" />
+    <div class="error" *ngIf="registerForm.submitted && registerForm.controls['name']?.invalid">Name is required (min 2 chars).</div>
+  </div>
+  <div class="textbox">
+    <label>Email</label>
+    <input type="email" name="email" ngModel required email />
+    <div class="error" *ngIf="registerForm.submitted && registerForm.controls['email']?.errors?.['required']">Valid email is required.</div>
+    <div class="error" *ngIf="registerForm.submitted && registerForm.controls['email']?.errors?.['email']">Please enter a valid email.</div>
+  </div>
+  <div class="textbox">
+    <label>Password</label>
+    <input type="password" name="password" ngModel required minlength="6" />
+    <div class="error" *ngIf="registerForm.submitted && registerForm.controls['password']?.invalid">Password (min 6 chars) is required.</div>
+  </div>
+  <!-- <div class="textbox">
+    <label>Aadhar Number</label>
+    <input type="text" name="aadhaarNumber" ngModel required pattern="^[0-9]{12}$" maxlength="12" />
+    <div class="error" *ngIf="registerForm.submitted && registerForm.controls['aadhar']?.invalid">12-digit Aadhar is required.</div>
+  </div>
+  <div class="textbox">
+    <label>Role</label>
+    <select name="role" ngModel required>
+      <option value="">Select Role</option>
+      <option value="USER">USER</option>
+      <!-- <option value="VOTER">Voter</option> -->
+      <!-- <option value="ADMIN">Administrator</option>
+      <option value="ELECTORAL_OFFICER">Electoral Officer</option> -->
+    <!-- </select>
+    <div class="error" *ngIf="registerForm.submitted && registerForm.controls['role']?.invalid">Role is required.</div>
+  </div>
+  <div class="textbox">
+    <label>Date of Birth</label>
+    <input type="date" name="dob" ngModel required />
+    <div class="error" *ngIf="registerForm.submitted && registerForm.controls['dob']?.invalid">Date of birth is required.</div>
+  </div>
+  <div class="textbox">
+    <label>Gender</label>
+    <select name="gender" ngModel required>
+      <option value="">Select Gender</option>
+      <option value="MALE">Male</option>
+      <option value="FEMALE">Female</option>
+      <option value="OTHER">Others</option>
+    </select>
+    <div class="error" *ngIf="registerForm.submitted && registerForm.controls['gender']?.invalid">Gender is required.</div>
+  </div>
+  <div class="textbox">
+    <label>State</label>
+    <select name="state" [(ngModel)]="selectedState" required>
+      <option value="">Select State</option>
+      <option *ngFor="let s of states" [value]="s">{{s}}</option>
+    </select>
+    <div class="error" *ngIf="registerForm.submitted && registerForm.controls['state']?.invalid">State is required.</div>
+  </div>
+  <div class="textbox">
+    <label>District</label>
+    <select name="district" ngModel required [disabled]="!selectedState">
+      <option value="">Select District</option>
+      <option *ngFor="let d of getDistricts()" [value]="d">{{d}}</option>
+    </select>
+    <div class="error" *ngIf="registerForm.submitted && registerForm.controls['district']?.invalid">District is required.</div>
+  </div> --> 
+  <button type="submit" class="btn-register">Register</button>
+</form>
