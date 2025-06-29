@@ -1,0 +1,23 @@
+<form #electionForm="ngForm" (ngSubmit)="submitElection(electionForm)">
+  <h2>Add Election</h2>
+  <div class="form-group">
+    <label>Election Name</label>
+    <input type="text" name="name" ngModel required />
+  </div>
+  <div class="form-group">
+    <label>State</label>
+    <input type="text" name="state" ngModel required />
+  </div>
+  <div class="form-group">
+    <label>Constituency</label>
+    <input type="text" name="constituency" ngModel required />
+  </div>
+  <div class="form-group">
+    <label>Scheduled Date</label>
+    <input type="date" name="scheduledDate" ngModel required [min]="minDate" />
+    <div class="error" *ngIf="dateError">
+      Scheduled date must be after today.
+    </div>
+  </div>
+  <button type="submit" class="btn-submit">Add Election</button>
+</form>

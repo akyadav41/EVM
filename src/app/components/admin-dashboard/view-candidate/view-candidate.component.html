@@ -1,0 +1,66 @@
+<div *ngIf="candidates.length > 0; else errorBlock">
+  <h2>All Candidates</h2>
+  <table class="candidate-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Age</th>
+        <th>Phone</th>
+        <th>Aadhaar</th>
+        <th>Party</th>
+        <th>Election</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of candidates">
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.address }}</td>
+        <td>{{ c.age }}</td>
+        <td>{{ c.phoneNumber }}</td>
+        <td>{{ c.aadhaarNumber }}</td>
+        <td>{{ c.party.name || 'N/A' }}</td>
+        <td>{{ c.election.name || 'N/A' }}</td>
+        <td>
+          <button (click)="editCandidate(c)">Update</button>
+          <button (click)="deleteCandidate(c.id)">Delete </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<ng-template #errorBlock>
+  <div class="error">{{ error || 'No candidates found.' }}</div>
+</ng-template>
+
+<div *ngIf="editingCandidate" class="modal">
+  <form #editForm="ngForm" (ngSubmit)="updateCandidate(editForm)">
+    <h3>Update Candidate</h3>
+    <input type="hidden" name="id" [(ngModel)]="editingCandidate.id" />
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" name="name" [(ngModel)]="editingCandidate.name" required />
+    </div>
+    <div class="form-group">
+      <label>Address</label>
+      <input type="text" name="address" [(ngModel)]="editingCandidate.address" required />
+    </div>
+    <div class="form-group">
+      <label>Age</label>
+      <input type="number" name="age" [(ngModel)]="editingCandidate.age" required min="25" />
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="text" name="phoneNumber" [(ngModel)]="editingCandidate.phoneNumber" required pattern="^\d{10}$" maxlength="10" />
+    </div>
+    <div class="form-group">
+      <label>Aadhaar Number</label>
+      <input type="text" name="aadhaarNumber" [(ngModel)]="editingCandidate.aadhaarNumber" required pattern="^\d{12}$" maxlength="12" />
+    </div>
+    <button type="submit" class="btn-submit">Save</button>
+    <button type="button" (click)="editingCandidate = null">Cancel</button>
+  </form>
+</div>

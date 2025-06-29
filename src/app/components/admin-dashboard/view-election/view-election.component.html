@@ -1,0 +1,30 @@
+<div *ngIf="elections.length > 0; else errorBlock">
+  <h2>All Elections</h2>
+  <table class="election-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>State</th>
+        <th>Constituency</th>
+        <th>Scheduled Date</th>
+        <th>Declared Date</th>
+        <th>Candidates</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let election of elections">
+        <td>{{ election.id }}</td>
+        <td>{{ election.name }}</td>
+        <td>{{ election.state }}</td>
+        <td>{{ election.constituency }}</td>
+        <td>{{ election.scheduledDate }}</td>
+        <td>{{ election.declaredDate }}</td>
+        <td>{{ election.candidates.length }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<ng-template #errorBlock>
+  <div class="error">{{ error || 'No elections found.' }}</div>
+</ng-template>

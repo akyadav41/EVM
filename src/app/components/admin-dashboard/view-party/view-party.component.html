@@ -1,0 +1,28 @@
+<div *ngIf="parties.length > 0; else errorBlock">
+  <h2>All Parties</h2>
+  <table class="party-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Leader</th>
+        <th>Symbol</th>
+        <th>Candidates</th>
+        <th>Members</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let party of parties">
+        <td>{{ party.id }}</td>
+        <td>{{ party.name }}</td>
+        <td>{{ party.leader }}</td>
+        <td>{{ party.symbolUrl }}</td>
+        <td>{{ party.candidates ? party.candidates.length : 0 }}</td>
+        <td>{{ party.members ? party.members.length : 0 }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<ng-template #errorBlock>
+  <div class="error">{{ error || 'No parties found.' }}</div>
+</ng-template>
