@@ -1,1 +1,39 @@
-<p>voter-requests works!</p>
+<div *ngIf="requests.length > 0; else errorBlock">
+  <h2>Voter Requests</h2>
+  <table class="voter-table">
+    <thead>
+      <tr>
+        <th>Request ID</th>
+        <th>User ID</th>
+        <th>Aadhaar</th>
+        <th>State</th>
+        <th>District</th>
+        <th>Constituency</th>
+        <th>Status</th>
+        <th>Voter ID</th>
+        <th>Request Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let req of requests">
+        <td>{{ req.requestId }}</td>
+        <td>{{ req.userId }}</td>
+        <td>{{ req.aadhaarNumber }}</td>
+        <td>{{ req.state }}</td>
+        <td>{{ req.district }}</td>
+        <td>{{ req.constituency }}</td>
+        <td>{{ req.status }}</td>
+        <td>{{ req.voterId }}</td>
+        <td>{{ req.requestDate ? (req.requestDate | date:'short') : 'N/A' }}</td>
+        <td>
+          <button *ngIf="req.status === 'PENDING'" (click)="changeStatus(req.requestId, 'APPROVED')">Approve</button>
+          <button *ngIf="req.status === 'PENDING'" (click)="changeStatus(req.requestId, 'REJECTED')">Reject</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<ng-template #errorBlock>
+  <div class="error">{{ error || 'No voter requests found.' }}</div>
+</ng-template>

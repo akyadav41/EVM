@@ -1,4 +1,16 @@
-import { Component } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { AuthServiceService } from '../../../services/auth-service.service';
+
+interface Election {
+  id: number;
+  name: string;
+  state: string;
+  constituency: string;
+  scheduledDate: string;
+  declaredDate: string;
+  candidates: any[];
+}
 
 @Component({
   selector: 'app-view-schedule',
@@ -6,6 +18,20 @@ import { Component } from '@angular/core';
   templateUrl: './view-schedule.component.html',
   styleUrl: './view-schedule.component.css'
 })
-export class ViewScheduleComponent {
+export class ViewScheduleComponent implements OnInit{
+elections: Election[] = [];
+  error: string | null = null;
 
+  constructor(private http: HttpClient , private auth:AuthServiceService) {}
+
+  ngOnInit(): void {
+    const token = this.auth.getToken();
+    this.http.get<Election[]>('http://localhost:8088/api/evs/election',
+      { headers: { Authorization: 'Bearer ' + token } }
+    )
+      .subscribe({
+        next: data => this.elections = data,
+        error: err => this.error = err.error?.message || 'Could not fetch elections'
+      });
+  }
 }
