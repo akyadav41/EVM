@@ -9,32 +9,24 @@ import { AuthServiceService } from '../../../services/auth-service.service';
   styleUrl: './cast-vote.component.css'
 })
 export class CastVoteComponent {
-constructor(private http: HttpClient, private auth: AuthServiceService) {}
+  constructor(private http: HttpClient, private auth: AuthServiceService) {}
 
   castVote(form: any) {
     if (form.valid) {
       const token = this.auth.getToken();
-      // First, check voter status
-      this.http.get<boolean>(
-        `http://localhost:8088/api/evs/voter/getStatus/${form.value.voterId}`,
+      // Build payload to match DTO (voterId as string)
+      const payload = {
+        voterId: String(form.value.voterId),
+        electionId: form.value.electionId,
+        candidateId: form.value.candidateId
+      };
+      this.http.post(
+        'http://localhost:8088/api/evs/vote/cast',
+        payload,
         { headers: { Authorization: 'Bearer ' + token } }
       ).subscribe({
-        next: (isApproved: boolean) => {
-          if (isApproved) {
-            // If approved, cast the vote
-            this.http.post(
-              'http://localhost:8088/api/evs/vote/cast',
-              form.value,
-              { headers: { Authorization: 'Bearer ' + token } }
-            ).subscribe({
-              next: () => alert('Vote Cast Successfully!'),
-              error: err => alert(err.error?.message || 'Unable to cast vote')
-            });
-          } else {
-            alert('Your Voting Request Is still Pending or Rejected! Please Reapply');
-          }
-        },
-        error: err => alert('Could not verify voter status')
+        next: () => alert('Vote Cast Successfully!'),
+        error: err => alert('You are not eligible to vote')
       });
     }
   }

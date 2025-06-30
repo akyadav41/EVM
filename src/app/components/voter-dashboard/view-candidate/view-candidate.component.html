@@ -9,9 +9,9 @@
         <th>Age</th>
         <th>Phone</th>
         <th>Aadhaar</th>
-        <th>Party</th>
+        <!-- <th>Party</th>
         <th>Election</th>
-        <!-- <th>Actions</th> -->
+        <th>Actions</th> -->
       </tr>
     </thead>
     <tbody>
@@ -22,8 +22,6 @@
         <td>{{ c.age }}</td>
         <td>{{ c.phoneNumber }}</td>
         <td>{{ c.aadhaarNumber }}</td>
-        <td>{{ c.party.name || 'N/A' }}</td>
-        <td>{{ c.election.name || 'N/A' }}</td>
         <!-- <td>
           <button (click)="editCandidate(c)">Update</button>
           <button (click)="deleteCandidate(c.id)">Delete </button>
@@ -36,7 +34,7 @@
   <div class="error">{{ error || 'No candidates found.' }}</div>
 </ng-template>
 
-<!-- <div *ngIf="editingCandidate" class="modal">
+<div *ngIf="editingCandidate" class="modal">
   <form #editForm="ngForm" (ngSubmit)="updateCandidate(editForm)">
     <h3>Update Candidate</h3>
     <input type="hidden" name="id" [(ngModel)]="editingCandidate.id" />
@@ -63,4 +61,4 @@
     <button type="submit" class="btn-submit">Save</button>
     <button type="button" (click)="editingCandidate = null">Cancel</button>
   </form>
-</div> -->
+</div>

@@ -14,15 +14,14 @@ export class AddCandidateComponent {
   submitCandidate(form: any) {
     if (form.valid) {
       const token = this.auth.getToken();
-      // Ensure party_id and election_id are numbers
       const payload = {
         name: form.value.name,
         address: form.value.address,
         age: form.value.age,
         phoneNumber: form.value.phoneNumber,
         aadhaarNumber: form.value.aadhaarNumber,
-        party_id: Number(form.value.party_id),
-        election_id: Number(form.value.election_id)
+        partyName: form.value.partyName,
+        electionName: form.value.electionName
       };
       this.http.post(
         'http://localhost:8088/api/candidates',

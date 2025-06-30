@@ -27,8 +27,8 @@
         <td>{{ req.voterId }}</td>
         <td>{{ req.requestDate ? (req.requestDate | date:'short') : 'N/A' }}</td>
         <td>
-          <button *ngIf="req.status === 'PENDING'" (click)="changeStatus(req.requestId, 'APPROVED')">Approve</button>
-          <button *ngIf="req.status === 'PENDING'" (click)="changeStatus(req.requestId, 'REJECTED')">Reject</button>
+          <button *ngIf="req.status === 'PENDING'" (click)="changeStatus(req.userId, 'APPROVED')">Approve</button>
+          <button *ngIf="req.status === 'PENDING'" (click)="changeStatus(req.userId, 'REJECTED')">Reject</button>
         </td>
       </tr>
     </tbody>

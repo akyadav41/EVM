@@ -37,10 +37,10 @@ ngOnInit(): void {
       error: err => this.error = err.error?.message || 'Could not fetch requests'
     });
   }
-  changeStatus(requestId: number, status: 'APPROVED' | 'REJECTED') {
+  changeStatus(userId: number, status: 'APPROVED' | 'REJECTED' | 'PENDING') {
     const token = this.auth.getToken();
     this.http.put(
-      `http://localhost:8088/api/evs/voter/changeVoterStatus/${requestId}/${status}`,
+      `http://localhost:8088/api/evs/voter/changeVoterStatus/${userId}/${status}`,
       {},
       { headers: { Authorization: 'Bearer ' + token } }
     ).subscribe({

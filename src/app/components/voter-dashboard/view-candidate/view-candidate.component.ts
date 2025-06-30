@@ -1,7 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { AuthServiceService } from '../../../services/auth-service.service';
-
 interface Party {
   id: number;
   name: string;
@@ -17,18 +16,15 @@ interface Candidate {
   age: number;
   phoneNumber: string;
   aadhaarNumber: string;
-  party: Party;
-  election: Election;
 }
-
 @Component({
   selector: 'app-view-candidate',
   standalone: false,
   templateUrl: './view-candidate.component.html',
   styleUrl: './view-candidate.component.css'
 })
-export class ViewCandidateComponent implements OnInit{
-candidates: Candidate[] = [];
+export class ViewCandidateComponent implements OnInit {
+  candidates: Candidate[] = [];
   error: string | null = null;
   editingCandidate: Candidate | null = null;
 

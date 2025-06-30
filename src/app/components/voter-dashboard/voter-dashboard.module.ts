@@ -7,7 +7,6 @@ import { ViewScheduleComponent } from './view-schedule/view-schedule.component';
 import { ViewCandidateComponent } from './view-candidate/view-candidate.component';
 import { CastVoteComponent } from './cast-vote/cast-vote.component';
 import { ViewResultComponent } from './view-result/view-result.component';
-
 const routes: Routes = [
   {
     path: '',
@@ -26,6 +25,8 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
+  declarations: [
+  ]
 })
 export class VoterDashboardRoutingModule {}

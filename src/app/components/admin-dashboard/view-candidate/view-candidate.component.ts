@@ -16,8 +16,8 @@ interface Candidate {
   age: number;
   phoneNumber: string;
   aadhaarNumber: string;
-  party: Party;
-  election: Election;
+  // party: Party;
+  // election: Election;
 }
 @Component({
   selector: 'app-view-candidate',

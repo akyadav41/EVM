@@ -36,17 +36,17 @@
     </div>
   </div>
   <div class="form-group">
-    <label>Party ID</label>
-    <input type="number" name="PartyName" ngModel required />
-    <div class="error" *ngIf="candidateForm.submitted && candidateForm.controls['party_id']?.invalid">
-      Party ID is required.
+    <label>Party Name</label>
+    <input type="text" name="partyName" ngModel required />
+    <div class="error" *ngIf="candidateForm.submitted && candidateForm.controls['partyName']?.invalid">
+      Party Name is required.
     </div>
   </div>
   <div class="form-group">
-    <label>Election ID</label>
-    <input type="number" name="ElectionName" ngModel required />
-    <div class="error" *ngIf="candidateForm.submitted && candidateForm.controls['election_id']?.invalid">
-      Election ID is required.
+    <label>Election Name</label>
+    <input type="text" name="electionName" ngModel required />
+    <div class="error" *ngIf="candidateForm.submitted && candidateForm.controls['electionName']?.invalid">
+      Election Name is required.
     </div>
   </div>
   <button type="submit" class="btn-submit">Add Candidate</button>
