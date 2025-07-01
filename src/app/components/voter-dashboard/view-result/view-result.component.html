@@ -15,13 +15,19 @@
   <table class="result-table">
     <thead>
       <tr>
+        <th>Rank</th>
         <th>Candidate ID</th>
+        <th>Candidate Name</th>
+        <th>Party Name</th>
         <th>Vote Count</th>
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let vote of votes">
+      <tr *ngFor="let vote of votes; let i = index">
+        <td>{{ i + 1 }}</td>
         <td>{{ vote.candidateId }}</td>
+        <td>{{ candidateDetails[vote.candidateId].name || 'Loading...' }}</td>
+        <td>{{ candidateDetails[vote.candidateId].party || 'Loading...' }}</td>
         <td>{{ vote.voteCount }}</td>
       </tr>
     </tbody>

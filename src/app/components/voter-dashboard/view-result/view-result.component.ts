@@ -1,11 +1,12 @@
-import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { AuthServiceService } from '../../../services/auth-service.service';
 
 interface CandidateVoteCountDTO {
   candidateId: number;
   voteCount: number;
 }
+
 @Component({
   selector: 'app-view-result',
   standalone: false,
@@ -13,7 +14,8 @@ interface CandidateVoteCountDTO {
   styleUrl: './view-result.component.css'
 })
 export class ViewResultComponent {
-votes: CandidateVoteCountDTO[] = [];
+  votes: CandidateVoteCountDTO[] = [];
+  candidateDetails: { [id: number]: { name: string, party: string } } = {};
   currentElectionId: number | null = null;
   error: string | null = null;
 
@@ -22,15 +24,22 @@ votes: CandidateVoteCountDTO[] = [];
   getResults(form: any) {
     if (form.valid) {
       const token = this.auth.getToken();
+      if (!token) {
+        this.error = 'Authentication token is missing.';
+        this.votes = [];
+        return;
+      }
       const electionId = form.value.electionId;
       this.currentElectionId = electionId;
       this.http.get<CandidateVoteCountDTO[]>(
-         `http://localhost:8088/api/evs/vote/election/${electionId}/results`,
+        `http://localhost:8088/api/evs/vote/election/${electionId}/results`,
         { headers: { Authorization: 'Bearer ' + token } }
       ).subscribe({
         next: data => {
-          this.votes = data;
+          this.votes = data.sort((a, b) => b.voteCount - a.voteCount);
           this.error = null;
+          this.candidateDetails = {};
+          data.forEach(vote => this.fetchCandidateDetails(vote.candidateId, token));
         },
         error: err => {
           this.votes = [];
@@ -38,5 +47,22 @@ votes: CandidateVoteCountDTO[] = [];
         }
       });
     }
+  }
+
+  fetchCandidateDetails(candidateId: number, token: string) {
+    this.http.get<any>(
+      `http://localhost:8088/api/candidates/${candidateId}`,
+      { headers: { Authorization: 'Bearer ' + token } }
+    ).subscribe({
+      next: candidate => {
+        this.candidateDetails[candidateId] = {
+          name: candidate.name,
+          party: candidate.party?.name || 'N/A'
+        };
+      },
+      error: () => {
+        this.candidateDetails[candidateId] = { name: 'Unknown', party: 'Unknown' };
+      }
+    });
   }
 }
