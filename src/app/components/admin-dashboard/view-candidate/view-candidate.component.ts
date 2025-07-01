@@ -4,10 +4,17 @@ import { AuthServiceService } from '../../../services/auth-service.service';
 interface Party {
   id: number;
   name: string;
+  leader: string,
+  symbolUrl: string,
+  members: []
 }
 interface Election {
   id: number;
   name: string;
+  state: string;
+  constituency: string;
+  scheduledDate: Date;
+  declaredDate: Date;
 }
 interface Candidate {
   id: number;
@@ -16,8 +23,8 @@ interface Candidate {
   age: number;
   phoneNumber: string;
   aadhaarNumber: string;
-  // party: Party;
-  // election: Election;
+  party: Party;
+  election: Election;
 }
 @Component({
   selector: 'app-view-candidate',

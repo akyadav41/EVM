@@ -9,9 +9,9 @@
         <th>Age</th>
         <th>Phone</th>
         <th>Aadhaar</th>
-        <!-- <th>Party</th>
+         <th>Party</th>
         <th>Election</th>
-        <th>Actions</th> -->
+        <!-- <th>Actions</th> -->
       </tr>
     </thead>
     <tbody>
@@ -22,6 +22,8 @@
         <td>{{ c.age }}</td>
         <td>{{ c.phoneNumber }}</td>
         <td>{{ c.aadhaarNumber }}</td>
+        <td>{{ c.party.name }}</td>
+        <td>{{ c.election.name }}</td>
         <!-- <td>
           <button (click)="editCandidate(c)">Update</button>
           <button (click)="deleteCandidate(c.id)">Delete </button>

@@ -9,8 +9,8 @@
         <th>Age</th>
         <th>Phone</th>
         <th>Aadhaar</th>
-        <!-- <th>Party</th>
-        <th>Election</th> -->
+        <th>Party</th>
+        <th>Election</th>
         <th>Actions</th>
       </tr>
     </thead>
@@ -22,6 +22,8 @@
         <td>{{ c.age }}</td>
         <td>{{ c.phoneNumber }}</td>
         <td>{{ c.aadhaarNumber }}</td>
+        <td>{{ c.party.name }}</td>
+        <td>{{ c.election.name }}</td>
         <!-- <td>{{ c.party.name || 'N/A' }}</td>
         <td>{{ c.election.name || 'N/A' }}</td> -->
         <td>
