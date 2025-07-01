@@ -38,7 +38,16 @@ export class ViewCandidateComponent implements OnInit {
   editingCandidate: Candidate | null = null;
 
   constructor(private http: HttpClient, private auth: AuthServiceService) {}
+partyFilter: string = '';
+electionFilter: string = '';
 
+   filteredCandidates()
+    {
+     return this.candidates.filter(c =>
+    (!this.partyFilter || c.party?.name?.toLowerCase().includes(this.partyFilter.toLowerCase())) &&
+    (!this.electionFilter || c.election?.name?.toLowerCase().includes(this.electionFilter.toLowerCase()))
+    );
+    }
   ngOnInit(): void {
     this.fetchCandidates();
   }

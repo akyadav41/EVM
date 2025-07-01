@@ -36,6 +36,8 @@ export class ViewCandidateComponent implements OnInit {
   candidates: Candidate[] = [];
   error: string | null = null;
   editingCandidate: Candidate | null = null;
+  partyFilter: string = '';
+  electionFilter: string = '';
 
   constructor(private http: HttpClient, private auth: AuthServiceService) {}
 
@@ -73,7 +75,7 @@ export class ViewCandidateComponent implements OnInit {
       });
     }
   }
-deleteCandidate(id: number) {
+  deleteCandidate(id: number) {
     const token = this.auth.getToken();
     if (confirm('Are you sure you want to delete this candidate?')) {
       this.http.delete(
@@ -87,5 +89,11 @@ deleteCandidate(id: number) {
         error: err => alert(err.error?.message || 'Could not delete candidate')
       });
     }
+  }
+  filteredCandidates() {
+    return this.candidates.filter(c =>
+      (!this.partyFilter || c.party?.name?.toLowerCase().includes(this.partyFilter.toLowerCase())) &&
+      (!this.electionFilter || c.election?.name?.toLowerCase().includes(this.electionFilter.toLowerCase()))
+    );
   }
 }

@@ -1,5 +1,17 @@
 <div *ngIf="candidates.length > 0; else errorBlock">
   <h2>All Candidates</h2>
+
+  <div class="filters">
+  <label>
+    Party:
+    <input type="text" [(ngModel)]="partyFilter" placeholder="Party Name" name="partyFilter" />
+  </label>
+  <label>
+    Election:
+    <input type="text" [(ngModel)]="electionFilter" placeholder="Election Name" name="electionFilter" />
+  </label>
+</div>
+
   <table class="candidate-table">
     <thead>
       <tr>
@@ -15,7 +27,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let c of candidates">
+      <tr *ngFor="let c of filteredCandidates()">
         <td>{{ c.id }}</td>
         <td>{{ c.name }}</td>
         <td>{{ c.address }}</td>
