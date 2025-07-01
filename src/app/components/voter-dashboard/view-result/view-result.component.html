@@ -11,26 +11,25 @@
 </form>
 
 <div *ngIf="votes && votes.length > 0">
-  <h3>Votes for Election ID: {{ currentElectionId }}</h3>
+  <h3>Results for Election ID: {{ currentElectionId }}</h3>
   <table class="result-table">
     <thead>
       <tr>
-        <th>Vote ID</th>
-        <th>Voter ID</th>
         <th>Candidate ID</th>
-        <th>Vote Time</th>
+        <th>Vote Count</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let vote of votes">
-        <td>{{ vote.voteId }}</td>
-        <td>{{ vote.voterId }}</td>
         <td>{{ vote.candidateId }}</td>
-        <td>{{ vote.voteTime | date:'short' }}</td>
+        <td>{{ vote.voteCount }}</td>
       </tr>
     </tbody>
   </table>
 </div>
-<div *ngIf="votes && votes.length === 0">
+<div *ngIf="votes && votes.length === 0 && currentElectionId">
   <p>No votes found for this election.</p>
+</div>
+<div *ngIf="error">
+  <p class="error">{{ error }}</p>
 </div>
