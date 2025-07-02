@@ -2,9 +2,13 @@
   <h2>Sign In</h2>
   <div class="textbox">
     <label>Email address</label>
-    <input type="email" name="email" ngModel placeholder="Email Address" required />
-    <div class="error" *ngIf="loginForm.submitted && loginForm.controls['email']?.errors?.['required']">Valid email is required.</div>
-    <div class="error" *ngIf="loginForm.submitted && loginForm.controls['email']?.errors?.['email']">Please enter a valid email.</div>
+    <input type="email" name="email" ngModel placeholder="Email Address" required email />
+    <div class="error" *ngIf="loginForm.submitted && loginForm.controls['email']?.errors?.['required']">
+      Email is required.
+    </div>
+    <div class="error" *ngIf="loginForm.submitted && loginForm.controls['email']?.errors?.['email']">
+      Please enter a valid email address.
+    </div>
   </div>
   <div class="textbox">
     <label>Password</label>
