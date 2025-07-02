@@ -10,6 +10,7 @@
         <th>Scheduled Date</th>
         <th>Declared Date</th>
         <th>Candidates</th>
+        <th>Actions</th>
       </tr>
     </thead>
     <tbody>
@@ -21,6 +22,9 @@
         <td>{{ election.scheduledDate }}</td>
         <td>{{ election.declaredDate }}</td>
         <td>{{ election.candidates.length }}</td>
+        <td>
+      <button (click)="deleteElection(election.id)" class="btn-delete">Delete</button>
+    </td>
       </tr>
     </tbody>
   </table>

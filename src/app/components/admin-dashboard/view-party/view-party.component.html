@@ -8,6 +8,7 @@
         <th>Leader</th>
         <th>Symbol</th>
         <th>Candidates</th>
+        <th>Actions</th>
         <!-- <th>Members</th> -->
       </tr>
     </thead>
@@ -18,6 +19,9 @@
         <td>{{ party.leader }}</td>
         <td>{{ party.symbolUrl }}</td>
         <td>{{ party.candidates ? party.candidates.length : 0 }}</td>
+        <td>
+          <button (click)="deleteParty(party.id)" class="btn-delete">Delete</button>
+        </td>
         <!-- <td>{{ party.members ? party.members.length : 0 }}</td> -->
       </tr>
     </tbody>

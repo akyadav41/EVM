@@ -8,17 +8,27 @@
     </div>
   </div>
   <div class="form-group">
-    <label>Election ID</label>
-    <input type="number" name="electionId" ngModel required />
+    <label>Election</label>
+    <select name="electionId" ngModel required style="width:100%;">
+      <option value="" disabled selected>Select Election</option>
+      <option *ngFor="let election of elections" [value]="election.id">
+        {{ election.name }} <!--({{ election.state }}, {{ election.constituency }})-->
+      </option>
+    </select>
     <div class="error" *ngIf="voteForm.submitted && voteForm.controls['electionId']?.invalid">
-      Election ID is required.
+      Election is required.
     </div>
   </div>
   <div class="form-group">
-    <label>Candidate ID</label>
-    <input type="number" name="candidateId" ngModel required />
+    <label>Candidate</label>
+    <select name="candidateId" ngModel required style="width:100%;">
+      <option value="" disabled selected>Select Candidate</option>
+      <option *ngFor="let candidate of candidates" [value]="candidate.id">
+        {{ candidate.name }} ({{ candidate.party.name }})
+      </option>
+    </select>
     <div class="error" *ngIf="voteForm.submitted && voteForm.controls['candidateId']?.invalid">
-      Candidate ID is required.
+      Candidate is required.
     </div>
   </div>
   <button type="submit" class="btn-submit">Cast Vote</button>

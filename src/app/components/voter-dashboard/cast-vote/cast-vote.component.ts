@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AuthServiceService } from '../../../services/auth-service.service';
 
 @Component({
@@ -8,8 +8,27 @@ import { AuthServiceService } from '../../../services/auth-service.service';
   templateUrl: './cast-vote.component.html',
   styleUrl: './cast-vote.component.css'
 })
-export class CastVoteComponent {
+export class CastVoteComponent implements OnInit {
+  
+  elections: any[] = [];
+  candidates: any[] = [];
+
   constructor(private http: HttpClient, private auth: AuthServiceService) {}
+
+ngOnInit(): void {
+    // Fetch all elections
+    this.http.get<any[]>('http://localhost:8088/api/evs/election/getall').subscribe({
+      next: data => this.elections = data,
+      error: err => console.error('Could not fetch elections', err)
+    });
+      this.http.get<any[]>('http://localhost:8088/api/evs/party/getall').subscribe({
+      next: data => {
+        // Flatten all candidates from all parties
+        this.candidates = data.flatMap(party => party.candidates);
+      },
+      error: err => console.error('Could not fetch candidates', err)
+    });
+  }
 
   castVote(form: any) {
     if (form.valid) {
@@ -25,8 +44,11 @@ export class CastVoteComponent {
         payload,
         { headers: { Authorization: 'Bearer ' + token } }
       ).subscribe({
-        next: () => alert('Vote Cast Successfully!'),
-        error: err => alert('You are not eligible to vote')
+        next: (response) => alert('Vote Cast Successfully!\nResponse: '),
+        error: err => {
+          // alert('You are not eligible to vote');
+          alert(JSON.stringify(err.error));
+        }
       });
     }
   }

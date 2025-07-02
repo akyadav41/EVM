@@ -62,3 +62,40 @@ input:focus {
   font-size: 13px;
   margin-top: 4px;
 }
+
+/* Style the select dropdowns for Election and Candidate */
+select[name="electionId"],
+select[name="candidateId"] {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid #1976d2;
+  border-radius: 4px;
+  font-size: 1rem;
+  background: #f4f8fb;
+  color: #222;
+  margin-top: 0.2rem;
+  margin-bottom: 0.2rem;
+  transition: border-color 0.2s;
+}
+
+select[name="electionId"]:focus,
+select[name="candidateId"]:focus {
+  border-color: #1251a3;
+  outline: none;
+  background: #e3f0fc;
+}
+
+select[name="electionId"] option,
+select[name="candidateId"] option {
+  padding: 0.4rem 0.75rem;
+  font-size: 1rem;
+  color: #222;
+  background: #fff;
+}
+
+/* Optional: style the placeholder option */
+select[name="electionId"] option[disabled],
+select[name="candidateId"] option[disabled] {
+  color: #888;
+  background: #f4f4f4;
+}

@@ -35,4 +35,20 @@ export class ViewElectionComponent implements OnInit {
         error: err => this.error = err.error?.message || 'Could not fetch elections'
       });
   }
+
+  deleteElection(id: number) {
+    if (confirm('Are you sure you want to delete this election?')) {
+      const token = this.auth.getToken();
+      this.http.delete(
+        `http://localhost:8088/api/evs/election/${id}`,
+        { headers: { Authorization: 'Bearer ' + token } }
+      ).subscribe({
+        next: () => {
+          this.elections = this.elections.filter(e => e.id !== id);
+          alert('Election deleted successfully.');
+        },
+        error: err => alert(err.error?.message || 'Could not delete election')
+      });
+    }
+  }
 }
