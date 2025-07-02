@@ -26,7 +26,7 @@ elections: Election[] = [];
 
   ngOnInit(): void {
     const token = this.auth.getToken();
-    this.http.get<Election[]>('http://localhost:8088/api/evs/election',
+    this.http.get<Election[]>('http://localhost:8088/api/evs/election/getall',
       { headers: { Authorization: 'Bearer ' + token } }
     )
       .subscribe({

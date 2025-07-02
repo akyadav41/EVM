@@ -1,5 +1,5 @@
 <div *ngIf="candidates.length > 0; else errorBlock">
-  <h2>All Candidates</h2>
+  <h2>Candidates Nomination Request</h2>
   <div class="filters">
     <label>
       Party:
@@ -38,7 +38,7 @@
         <td>{{ c.election.name || 'N/A' }}</td> -->
         <td>
           <!-- <button (click)="editCandidate(c)">Update</button> -->
-          <button (click)="deleteCandidate(c.id)">Delete </button>
+          <button (click)="deleteCandidate(c.id)">Reject </button>
         </td>
       </tr>
     </tbody>

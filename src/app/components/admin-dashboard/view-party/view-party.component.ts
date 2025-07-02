@@ -25,7 +25,7 @@ parties: Party[] = [];
   ngOnInit(): void {
     const token = this.auth.getToken();
     this.http.get<Party[]>(
-      'http://localhost:8088/api/evs/party',
+      'http://localhost:8088/api/evs/party/getall',
       { headers: { Authorization: 'Bearer ' + token } }
     ).subscribe({
       next: data => this.parties = data,

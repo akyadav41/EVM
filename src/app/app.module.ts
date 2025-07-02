@@ -17,6 +17,7 @@ import { ViewScheduleComponent } from './components/voter-dashboard/view-schedul
 import { ViewCandidateComponent } from './components/voter-dashboard/view-candidate/view-candidate.component';
 import { CastVoteComponent } from './components/voter-dashboard/cast-vote/cast-vote.component';
 import { ViewResultComponent } from './components/voter-dashboard/view-result/view-result.component';
+import { AddcandidateComponent } from './components/addcandidate/addcandidate.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -31,7 +32,8 @@ import { ViewResultComponent } from './components/voter-dashboard/view-result/vi
     ViewScheduleComponent,
     ViewCandidateComponent,
     CastVoteComponent,
-    ViewResultComponent
+    ViewResultComponent,
+    AddcandidateComponent
     
   ],
   imports: [
