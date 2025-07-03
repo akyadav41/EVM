@@ -21,7 +21,7 @@ export class AddVoterRequestComponent {
       this.http.post('http://localhost:8088/api/evs/voter/request-voter-id', form.value, { headers })
         .subscribe({
           next: () => alert('Voter request submitted successfully!'),
-          error: err => alert('Submission failed: ' + (err.message || 'Unknown error'))
+          error: err => alert('Submission failed: Already Issued Voter Id ' )//+ (err.message || 'Unknown error'))
         });
     }
   }
