@@ -44,7 +44,7 @@ ngOnInit(): void {
         payload,
         { headers: { Authorization: 'Bearer ' + token } }
       ).subscribe({
-        next: (response) => alert('Vote Cast Successfully!\nResponse: '),
+        next: (response) => alert('Vote Cast Successfully!'),
         error: err => {
           // alert('You are not eligible to vote');
           alert(JSON.stringify(err.error));

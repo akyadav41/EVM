@@ -1,10 +1,15 @@
 <form #resultForm="ngForm" (ngSubmit)="getResults(resultForm)">
   <h2>View Election Results</h2>
   <div class="form-group">
-    <label>Election ID</label>
-    <input type="number" name="electionId" ngModel required />
-    <div class="error" *ngIf="resultForm.submitted && resultForm.controls['electionId']?.invalid">
-      Election ID is required.
+    <label>Election Name</label>
+    <select [(ngModel)]="selectedElectionId" name="selectedElectionId" required>
+      <option value="" disabled selected>Select Election</option>
+      <option *ngFor="let election of elections" [value]="election.id">
+        {{ election.name }}
+      </option>
+    </select>
+    <div class="error" *ngIf="resultForm.submitted && !selectedElectionId">
+      Election is required.
     </div>
   </div>
   <button type="submit" class="btn-submit">See Results</button>
