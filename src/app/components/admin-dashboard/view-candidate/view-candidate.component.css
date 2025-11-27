@@ -137,3 +137,41 @@ h2 {
   background: #ab1d22;
   color: #fff;
 }
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: #f8fafd;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.filters label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.filters input {
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid #1976d2;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background: #fff;
+  transition: all 0.2s;
+  width: 200px;
+}
+
+.filters input:focus {
+  outline: none;
+  border-color: #1251a3;
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.1);
+}
+
+.filters input::placeholder {
+  color: #888;
+}
